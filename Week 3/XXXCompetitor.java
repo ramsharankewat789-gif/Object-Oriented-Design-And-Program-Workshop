@@ -12,6 +12,7 @@ public class XXXCompetitor {
     // Constructor
     public XXXCompetitor(int competitorID, Name name, String level, String country) {
 
+        // Validating competitor ID
         if (competitorID >= 0) {
             this.competitorID = competitorID;
         } else {

@@ -45,8 +45,6 @@ public class EncapsulationMain {
         System.out.println("\nTesting Negative Competitor ID");
         System.out.println("------------------------------");
 
-        XXXCompetitor competitor2 = new XXXCompetitor(
-            -5, name1, "Beginner", "Nepal"
-        );
+        new XXXCompetitor(-5, name1, "Beginner", "Nepal");
     }
 }
