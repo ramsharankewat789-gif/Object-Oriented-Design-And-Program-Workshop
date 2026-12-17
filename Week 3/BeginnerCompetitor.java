@@ -1,5 +1,5 @@
-package Workshop;
 
+package Workshop;
 
 public class BeginnerCompetitor extends XXXCompetitor {
 
@@ -12,4 +12,3 @@ public class BeginnerCompetitor extends XXXCompetitor {
         return 50.0;
     }
 }
-

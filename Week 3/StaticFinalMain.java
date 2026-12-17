@@ -1,5 +1,5 @@
-package Workshop;
 
+package Workshop;
 
 public class StaticFinalMain {
 

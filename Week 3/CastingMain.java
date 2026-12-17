@@ -18,6 +18,9 @@ public class CastingMain {
         System.out.println("Overall Score: " +
                 advancedRef.getOverallScore());
 
+        // Only methods declared in XXXCompetitor
+        // can be directly accessed through this reference.
+
 
         // Task 9: Archery Competitor
         System.out.println("\nTASK 9: ARCHERY COMPETITOR");
@@ -30,6 +33,8 @@ public class CastingMain {
 
         // Child-specific methods cannot be accessed directly
         // through a Competitor reference.
+
+        // c1.displayArcheryDetails();
 
         ArcheryCompetitor a1 = (ArcheryCompetitor) c1;
 

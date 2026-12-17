@@ -12,7 +12,7 @@ public class AdvancedCompetitor extends XXXCompetitor {
         return 95.0;
     }
 
-    // Task 11: Child-specific method
+    // Child-specific method
     public void extraTraining() {
         System.out.println("Advanced competitor is attending extra training.");
     }
