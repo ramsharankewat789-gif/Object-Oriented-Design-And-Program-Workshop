@@ -7,7 +7,7 @@ public class CastingMain {
 
     public static void main(String[] args) {
 
-        // Task 8: Upcasting using XXXCompetitor
+        // Task 8: Upcasting
         System.out.println("TASK 8: UPCASTING");
         System.out.println("------------------");
 
@@ -19,7 +19,7 @@ public class CastingMain {
                 advancedRef.getOverallScore());
 
 
-        // Task 9: Upcasting and ArcheryCompetitor
+        // Task 9: Archery Competitor
         System.out.println("\nTASK 9: ARCHERY COMPETITOR");
         System.out.println("--------------------------");
 
@@ -28,9 +28,8 @@ public class CastingMain {
         System.out.println("Overall Score: " +
                 c1.getOverallScore());
 
-        // This gives a compilation error because
-        // c1 is a Competitor reference.
-        // c1.displayArcheryDetails();
+        // Child-specific methods cannot be accessed directly
+        // through a Competitor reference.
 
         ArcheryCompetitor a1 = (ArcheryCompetitor) c1;
 
@@ -68,7 +67,10 @@ public class CastingMain {
             105, new Name("Ram", "Kewat"), "Nepal"
         );
 
-        ((AdvancedCompetitor) c).extraTraining();
+        AdvancedCompetitor advanced =
+                (AdvancedCompetitor) c;
+
+        advanced.extraTraining();
 
 
         // Task 12: Using instanceof
@@ -101,7 +103,7 @@ public class CastingMain {
         }
 
 
-        // Task 13: Safe Downcasting of EsportsCompetitor
+        // Task 13: Safe Downcasting
         System.out.println("\nTASK 13: SAFE DOWNCASTING");
         System.out.println("-------------------------");
 
@@ -140,6 +142,5 @@ public class CastingMain {
                 "Cannot cast ArcheryCompetitor to EsportsCompetitor."
             );
         }
-
     }
 }

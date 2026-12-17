@@ -56,16 +56,19 @@ public class PolymorphismMain {
         double weight3 = 0;
 
         if (c.getLevel().equals("Beginner")) {
+
             weight1 = 0.5;
             weight2 = 0.3;
             weight3 = 0.2;
 
         } else if (c.getLevel().equals("Intermediate")) {
+
             weight1 = 0.4;
             weight2 = 0.35;
             weight3 = 0.25;
 
         } else if (c.getLevel().equals("Advanced")) {
+
             weight1 = 0.3;
             weight2 = 0.3;
             weight3 = 0.4;

@@ -74,7 +74,10 @@ public class XXXCompetitor {
 
     // Method Overloading: Average of three scores
     public double getOverallScore(double score1, double score2, double score3) {
-        return (score1 + score2 + score3) / 3;
+
+        double average = (score1 + score2 + score3) / 3;
+
+        return average;
     }
 
     // Method Overloading: Weighted average
@@ -84,8 +87,13 @@ public class XXXCompetitor {
         double totalWeight = weight1 + weight2 + weight3;
 
         if (totalWeight > 0) {
-            return (score1 * weight1 + score2 * weight2 + score3 * weight3)
+
+            double weightedAverage =
+                    (score1 * weight1 + score2 * weight2 + score3 * weight3)
                     / totalWeight;
+
+            return weightedAverage;
+
         } else {
             System.out.println("Total weight must be greater than zero.");
             return 0.0;
