@@ -1,5 +1,5 @@
-package Workshop;
 
+package Workshop;
 
 public class PolymorphismMain {
 
@@ -28,11 +28,8 @@ public class PolymorphismMain {
         System.out.println("------------------");
 
         System.out.println("Beginner Score: " + beginner.getOverallScore());
-
         System.out.println("Intermediate Score: " + intermediate.getOverallScore());
-
         System.out.println("Advanced Score: " + advanced.getOverallScore());
-
 
         // Task 5: Runtime Polymorphism
         System.out.println("\nRUNTIME POLYMORPHISM");
@@ -44,7 +41,6 @@ public class PolymorphismMain {
 
         System.out.println("Overall Score: " + c.getOverallScore());
 
-
         // Task 5: Method Overloading
         System.out.println("\nMETHOD OVERLOADING");
         System.out.println("------------------");
@@ -54,9 +50,30 @@ public class PolymorphismMain {
 
         System.out.println("Average Score: " + average);
 
-        // Weighted average of three scores
+        // Selecting weights based on competitor level
+        double weight1 = 0;
+        double weight2 = 0;
+        double weight3 = 0;
+
+        if (c.getLevel().equals("Beginner")) {
+            weight1 = 0.5;
+            weight2 = 0.3;
+            weight3 = 0.2;
+
+        } else if (c.getLevel().equals("Intermediate")) {
+            weight1 = 0.4;
+            weight2 = 0.35;
+            weight3 = 0.25;
+
+        } else if (c.getLevel().equals("Advanced")) {
+            weight1 = 0.3;
+            weight2 = 0.3;
+            weight3 = 0.4;
+        }
+
+        // Weighted average
         double weightedAverage = c.getOverallScore(
-            80, 70, 90, 0.5, 0.3, 0.2
+            80, 70, 90, weight1, weight2, weight3
         );
 
         System.out.println("Weighted Average: " + weightedAverage);

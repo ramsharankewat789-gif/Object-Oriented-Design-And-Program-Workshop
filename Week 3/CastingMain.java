@@ -7,27 +7,37 @@ public class CastingMain {
 
     public static void main(String[] args) {
 
-        // Task 8: Upcasting
+        // Task 8: Upcasting using XXXCompetitor
         System.out.println("TASK 8: UPCASTING");
         System.out.println("------------------");
 
-        Competitor c1 = new ArcheryCompetitor(101, "Ram");
+        XXXCompetitor advancedRef = new AdvancedCompetitor(
+            100, new Name("Ram", "Kewat"), "Nepal"
+        );
 
-        System.out.println("Overall Score: " + c1.getOverallScore());
+        System.out.println("Overall Score: " +
+                advancedRef.getOverallScore());
 
 
-        // Task 9: Archery-specific method
+        // Task 9: Upcasting and ArcheryCompetitor
         System.out.println("\nTASK 9: ARCHERY COMPETITOR");
         System.out.println("--------------------------");
 
+        Competitor c1 = new ArcheryCompetitor(101, "Ram");
+
+        System.out.println("Overall Score: " +
+                c1.getOverallScore());
+
+        // This gives a compilation error because
+        // c1 is a Competitor reference.
         // c1.displayArcheryDetails();
-        // This gives a compilation error because c1 is a Competitor reference.
 
         ArcheryCompetitor a1 = (ArcheryCompetitor) c1;
+
         a1.displayArcheryDetails();
 
 
-        // Task 10: ArrayList and polymorphism
+        // Task 10: ArrayList and Polymorphism
         System.out.println("\nTASK 10: ARRAYLIST AND POLYMORPHISM");
         System.out.println("-----------------------------------");
 
@@ -42,7 +52,9 @@ public class CastingMain {
         competitors.add(c4);
 
         for (Competitor competitor : competitors) {
+
             System.out.println(competitor.getFullDetails());
+
             System.out.println("Overall Score: " +
                     competitor.getOverallScore());
         }
@@ -57,6 +69,77 @@ public class CastingMain {
         );
 
         ((AdvancedCompetitor) c).extraTraining();
+
+
+        // Task 12: Using instanceof
+        System.out.println("\nTASK 12: INSTANCEOF");
+        System.out.println("-------------------");
+
+        for (Competitor competitor : competitors) {
+
+            if (competitor instanceof ArcheryCompetitor) {
+
+                ArcheryCompetitor archery =
+                        (ArcheryCompetitor) competitor;
+
+                archery.displayArcheryDetails();
+
+            } else if (competitor instanceof EsportsCompetitor) {
+
+                EsportsCompetitor esports =
+                        (EsportsCompetitor) competitor;
+
+                esports.displayEsportsDetails();
+
+            } else if (competitor instanceof ShootingCompetitor) {
+
+                ShootingCompetitor shooting =
+                        (ShootingCompetitor) competitor;
+
+                shooting.displayShootingDetails();
+            }
+        }
+
+
+        // Task 13: Safe Downcasting of EsportsCompetitor
+        System.out.println("\nTASK 13: SAFE DOWNCASTING");
+        System.out.println("-------------------------");
+
+        Competitor esportsRef = new EsportsCompetitor(
+            105, "Ram", "Valorant"
+        );
+
+        if (esportsRef instanceof EsportsCompetitor) {
+
+            EsportsCompetitor esports =
+                    (EsportsCompetitor) esportsRef;
+
+            System.out.println("Game Played: " +
+                    esports.getGamePlayed());
+        }
+
+
+        // Task 14: ClassCastException
+        System.out.println("\nTASK 14: CLASS CAST EXCEPTION");
+        System.out.println("-----------------------------");
+
+        Competitor archeryRef = new ArcheryCompetitor(
+            106, "Sita"
+        );
+
+        try {
+
+            EsportsCompetitor wrongCast =
+                    (EsportsCompetitor) archeryRef;
+
+            wrongCast.getGamePlayed();
+
+        } catch (ClassCastException e) {
+
+            System.out.println(
+                "Cannot cast ArcheryCompetitor to EsportsCompetitor."
+            );
+        }
 
     }
 }

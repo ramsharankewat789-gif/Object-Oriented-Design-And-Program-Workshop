@@ -33,22 +33,20 @@ public class EncapsulationMain {
         System.out.println("Level: " + competitor1.getLevel());
         System.out.println("Country: " + competitor1.getCountry());
 
-        // Testing validation
+        // Testing invalid level
         System.out.println("\nTesting Validation");
         System.out.println("------------------");
 
         competitor1.setLevel("Expert");
 
-        System.out.println("Competitor ID: " + competitor1.getCompetitorID());
-        System.out.println("Level: " + competitor1.getLevel());
+        System.out.println("Current Level: " + competitor1.getLevel());
 
         // Testing negative competitor ID
-        try {
-            XXXCompetitor competitor2 = new XXXCompetitor(
-                -5, name1, "Beginner", "Nepal"
-            );
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        System.out.println("\nTesting Negative Competitor ID");
+        System.out.println("------------------------------");
+
+        XXXCompetitor competitor2 = new XXXCompetitor(
+            -5, name1, "Beginner", "Nepal"
+        );
     }
 }

@@ -1,5 +1,5 @@
-package Workshop;
 
+package Workshop;
 
 public class XXXCompetitor {
 
@@ -15,7 +15,8 @@ public class XXXCompetitor {
         if (competitorID >= 0) {
             this.competitorID = competitorID;
         } else {
-            throw new IllegalArgumentException("Competitor ID cannot be negative.");
+            System.out.println("Competitor ID cannot be negative.");
+            this.competitorID = 0;
         }
 
         this.name = name;
@@ -44,9 +45,10 @@ public class XXXCompetitor {
 
     public void setLevel(String level) {
 
-        if (level.equals("Beginner") ||
-            level.equals("Intermediate") ||
-            level.equals("Advanced")) {
+        if (level != null &&
+            (level.equals("Beginner") ||
+             level.equals("Intermediate") ||
+             level.equals("Advanced"))) {
 
             this.level = level;
 
@@ -64,14 +66,13 @@ public class XXXCompetitor {
         this.country = country;
     }
 
-    // getOverallScore method
+    // Method Overriding
     public double getOverallScore() {
         return 0.0;
     }
 
-    // Method Overloading: Average of scores
+    // Method Overloading: Average of three scores
     public double getOverallScore(double score1, double score2, double score3) {
-
         return (score1 + score2 + score3) / 3;
     }
 
@@ -79,7 +80,14 @@ public class XXXCompetitor {
     public double getOverallScore(double score1, double score2, double score3,
                                   double weight1, double weight2, double weight3) {
 
-        return (score1 * weight1 + score2 * weight2 + score3 * weight3)
-                / (weight1 + weight2 + weight3);
+        double totalWeight = weight1 + weight2 + weight3;
+
+        if (totalWeight > 0) {
+            return (score1 * weight1 + score2 * weight2 + score3 * weight3)
+                    / totalWeight;
+        } else {
+            System.out.println("Total weight must be greater than zero.");
+            return 0.0;
+        }
     }
 }
